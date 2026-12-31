@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas-obsidian: #08080a;
+  --surface-charcoal: #101014;
+  --surface-elevated: #16161c;
+  --hairline: rgba(245, 243, 238, 0.1);
+  --hairline-gold: rgba(212, 166, 74, 0.34);
+  --gold: #d4a64a;
+  --gold-bright: #f2cf78;
+  --ink-primary: #f5f3ee;
+  --ink-muted: #a6a39a;
+}
+
+html,
+body {
+  background-color: var(--canvas-obsidian);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ken Burns cinematic motion */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.4%, -1.1%, 0);
+  }
+}
+
+@keyframes kenBurnsAlt {
+  0% {
+    transform: scale(1.04) translate3d(-1%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes sceneFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.012);
+    filter: brightness(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes sceneCrossfadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes cueBlink {
+  0%,
+  100% {
+    transform: scale(1.025);
+    filter: brightness(1.04);
+  }
+  50% {
+    transform: scale(1.055);
+    filter: brightness(1.22);
+  }
+}
+
+@keyframes cueRingPulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.cue-blink {
+  animation: cueBlink 0.95s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.cue-ring-blink {
+  animation: cueRingPulse 0.85s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-ken-burns-alt {
+  animation: kenBurnsAlt 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-scene-in {
+  animation: sceneFadeIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scene-out {
+  animation: sceneCrossfadeOut 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gaugeHaloPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes gaugeRingExpand {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes gaugeSheenSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gauge-halo-pulse {
+  animation: gaugeHaloPulse 2.4s ease-in-out infinite;
+}
+
+.gauge-ring-expand {
+  animation: gaugeRingExpand 2.2s ease-out infinite;
+}
+
+.gauge-sheen-spin {
+  animation: gaugeSheenSpin 9s linear infinite;
+}
+
+.bar-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    transparent
+  );
+  animation: shimmerSweep 2.6s ease-in-out infinite;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f8e2a0 0%, #d4a64a 55%, #b5842e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 166, 74, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 166, 74, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-ken-burns-alt,
+  .animate-scene-in,
+  .bar-shimmer::after {
+    animation: none !important;
+  }
+}

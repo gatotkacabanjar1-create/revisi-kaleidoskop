@@ -1,0 +1,6 @@
+{
+  "name": "Kaleidoskop Kota Banjar 2026",
+  "description": "Presentasi interaktif dan storyboard video sinematik Kaleidoskop Capaian Kinerja Pemerintah Kota Banjar 2026 bertema Banjar Berdaya Bangun Masagi berdasarkan Laporan Final 31 Desember 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
